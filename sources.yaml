@@ -1,0 +1,252 @@
+# ============================================================
+#  Research Monitor — Source List
+#  Pre-populated with top sources for V2G / BMS / EV charging.
+#  Add your custom bookmarks at the bottom in the same format.
+# ============================================================
+#
+#  Fields:
+#    name          : short display name
+#    url           : primary URL (RSS feed, API base, or listing page)
+#    source_type   : journal | conference | preprint | news | database | lab | industry
+#    method        : api | rss | html   (preferred retrieval method)
+#    priority      : high | medium | low  (affects relevance score bonus)
+#    search_terms  : extra keywords for API/search-based sources (optional)
+#    enabled       : true/false
+# ============================================================
+
+sources:
+
+  # ── arXiv ──────────────────────────────────────────────────
+  - name: "arXiv eess.SY"
+    url: "https://export.arxiv.org/search/"
+    source_type: preprint
+    method: api
+    priority: high
+    enabled: true
+    notes: "Electrical Engineering and Systems Science — Systems and Control"
+
+  - name: "arXiv cs.SY"
+    url: "https://export.arxiv.org/search/"
+    source_type: preprint
+    method: api
+    priority: high
+    enabled: true
+    notes: "Computer Science — Systems and Control"
+
+  # ── IEEE Xplore ────────────────────────────────────────────
+  - name: "IEEE Xplore"
+    url: "https://ieeexplore.ieee.org/rest/search"
+    source_type: database
+    method: api
+    priority: high
+    enabled: true
+    notes: "Requires free API key from developer.ieee.org — set IEEE_API_KEY in .env"
+
+  # ── Semantic Scholar ───────────────────────────────────────
+  - name: "Semantic Scholar"
+    url: "https://api.semanticscholar.org/graph/v1/paper/search"
+    source_type: database
+    method: api
+    priority: medium
+    enabled: true
+    notes: "No API key required for basic use"
+
+  # ── MDPI Journals (RSS) ────────────────────────────────────
+  - name: "MDPI Energies"
+    url: "https://www.mdpi.com/rss/journal/energies"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "MDPI Batteries"
+    url: "https://www.mdpi.com/rss/journal/batteries"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "MDPI World Electric Vehicle Journal"
+    url: "https://www.mdpi.com/rss/journal/wevj"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "MDPI Applied Sciences (Energy)"
+    url: "https://www.mdpi.com/rss/journal/applsci"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  # ── Elsevier / ScienceDirect (RSS) ─────────────────────────
+  - name: "Applied Energy (Elsevier)"
+    url: "https://rss.sciencedirect.com/publication/science/03062619"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "Journal of Power Sources"
+    url: "https://rss.sciencedirect.com/publication/science/03787753"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "Energy Conversion and Management"
+    url: "https://rss.sciencedirect.com/publication/science/01968904"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "Electric Power Systems Research"
+    url: "https://rss.sciencedirect.com/publication/science/03787796"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "International Journal of Electrical Power & Energy Systems"
+    url: "https://rss.sciencedirect.com/publication/science/01420615"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "Energy and Buildings"
+    url: "https://rss.sciencedirect.com/publication/science/03787788"
+    source_type: journal
+    method: rss
+    priority: low
+    enabled: true
+
+  - name: "Transportation Research Part D"
+    url: "https://rss.sciencedirect.com/publication/science/13619209"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  # ── Springer / Nature (RSS) ────────────────────────────────
+  - name: "Journal of Modern Power Systems and Clean Energy"
+    url: "https://link.springer.com/search.rss?facet-journal-id=40565"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "Energy Storage and Saving (Springer)"
+    url: "https://link.springer.com/search.rss?facet-journal-id=44265"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  # ── IET / Wiley (RSS) ──────────────────────────────────────
+  - name: "IET Electrical Systems in Transportation"
+    url: "https://ietresearch.onlinelibrary.wiley.com/feed/20428782/most-recent"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "IET Power Electronics"
+    url: "https://ietresearch.onlinelibrary.wiley.com/feed/17554543/most-recent"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "Energy Storage (Wiley)"
+    url: "https://onlinelibrary.wiley.com/feed/25784862/most-recent"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  # ── IEEE Journals (RSS) ────────────────────────────────────
+  - name: "IEEE Transactions on Smart Grid"
+    url: "https://ieeexplore.ieee.org/rss/TOC5165391.XML"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "IEEE Transactions on Power Systems"
+    url: "https://ieeexplore.ieee.org/rss/TOC59.XML"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "IEEE Transactions on Transportation Electrification"
+    url: "https://ieeexplore.ieee.org/rss/TOC7285054.XML"
+    source_type: journal
+    method: rss
+    priority: high
+    enabled: true
+
+  - name: "IEEE Transactions on Industrial Electronics"
+    url: "https://ieeexplore.ieee.org/rss/TOC41.XML"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "IEEE Transactions on Energy Conversion"
+    url: "https://ieeexplore.ieee.org/rss/TOC60.XML"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "IEEE Transactions on Vehicular Technology"
+    url: "https://ieeexplore.ieee.org/rss/TOC25.XML"
+    source_type: journal
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "IEEE Access"
+    url: "https://ieeexplore.ieee.org/rss/TOC6287639.XML"
+    source_type: journal
+    method: rss
+    priority: low
+    enabled: true
+
+  # ── Government / Research Institutions ─────────────────────
+  - name: "NREL News (EV & Grid)"
+    url: "https://www.nrel.gov/news/rss/news.rss"
+    source_type: lab
+    method: rss
+    priority: medium
+    enabled: true
+
+  - name: "DOE Office of Energy Efficiency (News)"
+    url: "https://www.energy.gov/eere/vehicles/rss.xml"
+    source_type: lab
+    method: rss
+    priority: medium
+    enabled: true
+
+  # ──────────────────────────────────────────────────────────
+  #  ADD YOUR CUSTOM BOOKMARKS BELOW
+  #  Copy-paste the template block and fill in your details
+  # ──────────────────────────────────────────────────────────
+  #
+  # - name: "My Custom Source"
+  #   url: "https://..."
+  #   source_type: journal | conference | news | lab | industry | blog
+  #   method: rss | api | html
+  #   priority: high | medium | low
+  #   enabled: true
+  #
+  # - name: "Conference XYZ"
+  #   url: "https://..."
+  #   source_type: conference
+  #   method: html
+  #   priority: high
+  #   enabled: true

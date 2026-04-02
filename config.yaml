@@ -1,0 +1,90 @@
+# ============================================================
+#  Research Monitor — Main Configuration
+#  Sensitive values are read from .env (see .env.template)
+# ============================================================
+
+research:
+  areas:
+    - "battery management systems"
+    - "EV charging optimization"
+    - "electricity market participation"
+    - "vehicle-to-grid"
+    - "V2G TRU"
+    - "MiSPeL"
+    - "ISO 15118-20"
+
+  keywords:
+    primary:           # weight = 3 each
+      - "vehicle-to-grid"
+      - "V2G"
+      - "ISO 15118"
+      - "MiSPeL"
+      - "smart charging"
+      - "battery degradation"
+      - "frequency regulation"
+      - "day-ahead market"
+      - "ancillary services"
+      - "load shifting"
+    secondary:         # weight = 1 each
+      - "battery management"
+      - "BMS"
+      - "state of charge"
+      - "SoC"
+      - "EV charging"
+      - "electric vehicle"
+      - "demand response"
+      - "grid services"
+      - "V2X"
+      - "bidirectional charging"
+      - "peak shaving"
+      - "real-time pricing"
+      - "energy storage"
+      - "MILP"
+      - "stochastic optimization"
+      - "charging station"
+      - "EVSE"
+      - "power electronics"
+      - "TRU"
+      - "refrigerated transport"
+      - "transport refrigeration"
+
+  relevance_threshold: 3   # minimum weighted keyword score to include an item
+
+email:
+  recipient: "kuldip.bhadreshvara@cargobull.com"
+  # sender + password come from .env
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  frequency: "daily"
+  send_time: "07:00"
+  timezone: "Europe/Berlin"
+  send_only_if_new: true
+  max_items_per_email: 40
+
+database:
+  path: "state/research_monitor.db"
+
+logging:
+  level: "INFO"
+  path: "logs/monitor.log"
+  max_size_mb: 10
+  backup_count: 5
+
+fetcher:
+  request_timeout: 30        # seconds
+  rate_limit_delay: 2.5      # seconds between requests to same domain
+  max_retries: 3
+  retry_backoff_factor: 2.0  # exponential backoff multiplier
+  user_agent: "ResearchMonitorBot/1.0 (Academic digest; mailto:kuldip.bhadreshvara@cargobull.com)"
+  lookback_days: 7           # how far back to search on first run (no prior state)
+
+claude:
+  model: "claude-sonnet-4-20250514"
+  max_tokens: 600
+  summarize_batch: 3         # items per Claude call (cost control)
+
+filtering:
+  language: "en"
+  lookback_days: 7           # only items published within this window
+  exclude_preprints: false   # set true to skip arXiv-only papers
+  require_abstract: false    # set true to skip items with no abstract
